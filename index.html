@@ -763,12 +763,12 @@ select.control option { color: var(--ink); }
   .scroll-cue i::after { background: #1A1A1A; }
 }
 
-/* ── PC·태블릿 히어로: 흰 여백 위 4:3 중앙 프레임 (과도한 확대·크롭 방지) ── */
+/* ── PC·태블릿 히어로: 좌우 끝까지 꽉 찬 풀블리드 영상 (상단 고정 크롭) ── */
 @media (min-width: 768px) {
   .hero {
     min-height: 0;
     height: auto;
-    padding: 20px 24px 18px;
+    padding: 0;
     background: #FFFFFF;
     display: flex;
     flex-direction: column;
@@ -781,21 +781,22 @@ select.control option { color: var(--ink); }
     position: relative;
     inset: auto;
     width: 100%;
-    max-width: 1180px;
-    max-height: 76svh;
-    height: auto;
-    aspect-ratio: 4 / 3;
-    object-fit: contain;
-    object-position: 50% 50%;
+    max-width: none;
+    height: clamp(460px, 78svh, 820px);
+    aspect-ratio: auto;
+    object-fit: cover;
+    object-position: 50% 10%;
     background: #FFFFFF;
     display: block;
-    margin: 0 auto;
+    margin: 0;
   }
   .hero-video.is-failed {
     display: block;
-    background: #FFFFFF url("hero-kitchen-living.jpg") 50% 50% / contain no-repeat;
+    width: 100%;
+    height: clamp(460px, 78svh, 820px);
+    background: #FFFFFF url("hero-kitchen-living.jpg") 50% 10% / cover no-repeat;
   }
-  .hero-foot { position: static; padding: 18px 0 0; }
+  .hero-foot { position: static; padding: 14px 0 6px; }
   .scroll-cue i { background: rgba(26, 26, 26, .16); }
   .scroll-cue i::after { background: #1A1A1A; }
 }

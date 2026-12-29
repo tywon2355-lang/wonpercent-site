@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tywon2355-lang.github.io/wonpercent-site/sitemap.xml

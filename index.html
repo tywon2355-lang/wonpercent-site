@@ -521,59 +521,48 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .pager-name { font-size: 16px; font-weight: 700; letter-spacing: -0.025em; }
 @media (hover: hover) { .pager-link:hover .pager-name { text-decoration: underline; text-underline-offset: 4px; } }
 
-/* ── 프로세스 (8단계) ───────────────────────────── */
-.steps { border-top: 1px solid #1A1A1A; }
+/* ── 프로세스 (7단계) ───────────────────────────── */
+.proc-title { font-size: clamp(28px, 3.4vw, 40px); }
+.proc-title .en {
+  margin-left: 0.24em; font-size: 1em; font-weight: 600; letter-spacing: -0.005em;
+  color: #6B6B6B;
+}
+.proc-sub { max-width: none; color: #333333; font-size: clamp(15px, 1.45vw, 18px); line-height: 1.7; }
+.steps { margin-top: clamp(16px, 2.6vw, 36px); }
 .step {
-  display: grid; grid-template-columns: 40px minmax(0, 1fr);
-  column-gap: 12px; row-gap: 4px; align-items: baseline;
-  padding: 18px 0; border-bottom: 1px solid var(--line);
+  display: grid; grid-template-columns: 44px minmax(0, 1fr);
+  column-gap: 14px; align-items: start;
+  padding: 20px 0; border-top: 1px solid var(--line);
 }
-@media (min-width: 760px) {
-  .step { grid-template-columns: 88px 320px minmax(0, 1fr); column-gap: 24px; padding: 26px 0; }
+.step + .step { border-top: 1px solid var(--line); }
+.step:first-child { border-top: 0; }
+.step-num { font-size: clamp(26px, 2.9vw, 36px); font-weight: 600; line-height: 1.15; letter-spacing: -0.02em; color: var(--ink); font-variant-numeric: tabular-nums; }
+.step-title { font-size: clamp(16.5px, 1.55vw, 20px); font-weight: 700; line-height: 1.4; letter-spacing: -0.025em; color: var(--ink); }
+.step-en { display: block; margin-top: 2px; font-size: clamp(11.5px, 1.1vw, 13.5px); font-weight: 400; line-height: 1.45; letter-spacing: .01em; color: #7A7A7A; text-transform: uppercase; }
+.step-desc { grid-column: 2; margin-top: 8px; font-size: clamp(14px, 1.35vw, 16px); line-height: 1.65; color: var(--muted); }
+@media (min-width: 900px) {
+  .step { grid-template-columns: 88px 320px minmax(0, 1fr); column-gap: 0; padding: 13px 14px 13px 24px; }
+  .step-desc { grid-column: 3; margin-top: 0; }
 }
-.step-num { font-size: clamp(18px, 2vw, 26px); font-weight: 700; line-height: 1.1; letter-spacing: -0.03em; color: var(--ink); font-variant-numeric: tabular-nums; }
-.step-title { font-size: clamp(17px, 1.8vw, 21px); font-weight: 700; line-height: 1.35; letter-spacing: -0.025em; color: var(--ink); }
-.step-desc { grid-column: 2; font-size: 14.5px; line-height: 1.6; color: var(--muted); }
-@media (min-width: 760px) { .step-desc { grid-column: 3; font-size: 15.5px; } }
+@media (min-width: 1180px) {
+  .step { grid-template-columns: 106px 381px minmax(0, 1fr); }
+}
 .process-cta {
-  margin-top: clamp(28px, 4vw, 48px);
-  display: grid; gap: 14px; justify-items: start;
+  margin-top: clamp(28px, 3.6vw, 44px);
+  padding: 0 14px 0 24px;
+  display: grid; gap: clamp(16px, 2vw, 24px);
 }
-@media (min-width: 760px) {
-  .process-cta { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.process-cta p { font-size: clamp(14.5px, 1.35vw, 16.5px); line-height: 1.6; color: var(--muted); }
+.btn-pill {
+  justify-self: end; min-height: 54px; padding: 0 32px;
+  border-radius: 999px; background: #1A1A1A; border-color: #1A1A1A; color: #FFFFFF;
+  font-size: 16px; font-weight: 600; gap: 10px;
 }
-.process-cta p { font-size: 15px; line-height: 1.6; color: var(--muted); }
-.step-en {
-  display: inline-block; margin-left: 8px; vertical-align: middle;
-  font-size: 11px; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: var(--faint);
+.btn-pill:hover { background: #000; border-color: #000; }
+@media (max-width: 899px) {
+  .process-cta { padding: 0; }
+  .process-cta .btn-pill { justify-self: stretch; }
 }
-
-/* 프로세스 · 일하는 방식 3원칙 */
-.how { padding-top: clamp(36px, 5vw, 68px); }
-.how-grid { display: grid; grid-template-columns: 1fr; border-top: 1px solid #1A1A1A; }
-@media (min-width: 760px) { .how-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.how-item { padding: 18px 0; border-bottom: 1px solid var(--line); }
-@media (min-width: 760px) {
-  .how-item { padding: 22px 24px 22px 0; }
-  .how-item + .how-item { padding-left: 24px; border-left: 1px solid var(--line); }
-}
-.how-num { font-size: 12px; font-weight: 700; letter-spacing: .04em; color: var(--faint); font-variant-numeric: tabular-nums; }
-.how-title { margin-top: 6px; font-size: 18px; font-weight: 700; letter-spacing: -0.03em; }
-.how-desc { margin-top: 6px; font-size: 14.5px; line-height: 1.6; color: var(--muted); }
-
-/* 프로세스 · 자주 묻는 질문 */
-.faq { padding-top: clamp(32px, 4.4vw, 60px); }
-.faq-list { border-top: 1px solid var(--line); }
-.faq details { border-bottom: 1px solid var(--line); }
-.faq summary {
-  display: flex; align-items: center; min-height: 56px; padding: 12px 0;
-  cursor: pointer; font-size: 15.5px; font-weight: 600; letter-spacing: -0.02em; color: var(--ink);
-  list-style: none;
-}
-.faq summary::-webkit-details-marker { display: none; }
-.faq summary::after { content: "+"; margin-left: auto; padding-left: 12px; font-size: 18px; font-weight: 400; color: var(--faint); }
-.faq details[open] summary::after { content: "−"; }
-.faq-a { padding: 0 0 16px; font-size: 14.5px; line-height: 1.7; color: var(--muted); max-width: 46em; }
 
 /* ── 상담 신청서 ─────────────────────────────────── */
 .contact-inner { max-width: 760px; }
@@ -952,108 +941,55 @@ select.control option { color: var(--ink); }
   </section>
 
   <!-- ══════════════════════════════════════════════
-       페이지 2 · 프로세스 (#process) — 공정 8단계
+       페이지 2 · 프로세스 (#process) — 7단계 프로세스
        ══════════════════════════════════════════════ -->
   <section class="page-view" data-page="process" aria-labelledby="processTitle">
     <div class="wrap page-head">
-      <h1 class="page-title" id="processTitle">프로세스 <span class="en">Process</span></h1>
-      <p class="page-sub">상담 접수부터 사후 관리(A/S)까지, 인테리어가 완성되는 과정을 여덟 단계로 정리했습니다.</p>
+      <h1 class="page-title proc-title" id="processTitle">프로세스 <span class="en">PROCESS</span></h1>
+      <p class="page-sub proc-sub">인테리어는 수많은 선택과 결정이 필요한 과정입니다. 원퍼센트는 초기 상담부터 설계, 시공, 사후관리까지 체계적인 프로세스를 바탕으로 프로젝트를 진행합니다.</p>
     </div>
     <div class="wrap">
       <ol class="steps">
         <li class="step">
           <span class="step-num">01</span>
-          <h2 class="step-title">상담 접수 <span class="step-en">Consultation</span></h2>
-          <p class="step-desc">1:1 상담 신청서 작성 · 현재 공간 사진/도면 공유</p>
+          <h2 class="step-title">사전 상담 신청 및 개별 상담<span class="step-en">CONSULTATION</span></h2>
+          <p class="step-desc">사전 상담 신청서를 바탕으로 고객의 생활 방식, 희망하는 디자인, 공사 일정 및 예산을 파악하고 개별 상담을 통해 프로젝트의 기본 방향을 설정합니다.</p>
         </li>
         <li class="step">
           <span class="step-num">02</span>
-          <h2 class="step-title">1차 검토 및 가견적 안내 <span class="step-en">Review</span></h2>
-          <p class="step-desc">1~2주 이내</p>
+          <h2 class="step-title">공사 범위 협의 및 가견적 안내<span class="step-en">ESTIMATION</span></h2>
+          <p class="step-desc">고객과의 상담 내용을 토대로 필요한 공사 항목과 범위를 구체화하고, 합리적인 예산 계획을 수립하여 예상 공사 비용을 안내합니다.</p>
         </li>
         <li class="step">
           <span class="step-num">03</span>
-          <h2 class="step-title">현장 실측 &amp; 미팅 <span class="step-en">Site Survey</span></h2>
-          <p class="step-desc">실제 치수·설비·천장고·배관 점검</p>
+          <h2 class="step-title">가계약 및 프로젝트 착수<span class="step-en">PROJECT INITIATION</span></h2>
+          <p class="step-desc">공사 범위와 가견적에 대한 충분한 협의 후 가계약을 체결하고, 프로젝트 일정 조율과 본격적인 설계 업무에 착수합니다.</p>
         </li>
         <li class="step">
           <span class="step-num">04</span>
-          <h2 class="step-title">디자인 확정 &amp; 자재 선정 <span class="step-en">Design</span></h2>
-          <p class="step-desc">도면·조명·마감재·하드웨어 확정</p>
+          <h2 class="step-title">현장 실측 및 디자인 설계<span class="step-en">DESIGN DEVELOPMENT</span></h2>
+          <p class="step-desc">현장의 구조와 설비 등 기존 공간의 상태를 면밀히 파악하고, 공간 구성부터 가구 배치, 조명 계획, 마감재 선정까지 세부적인 디자인을 설계합니다.</p>
         </li>
         <li class="step">
           <span class="step-num">05</span>
-          <h2 class="step-title">철거 · 설비 · 목공 <span class="step-en">Structure</span></h2>
-          <p class="step-desc">기초 공정 정밀 시공</p>
+          <h2 class="step-title">세부 견적 확정 및 공사 계약<span class="step-en">CONTRACT</span></h2>
+          <p class="step-desc">확정된 디자인과 자재, 시공 범위를 바탕으로 세부 견적서를 작성하고, 공사 일정 및 계약 조건에 대한 최종 협의 후 정식 공사 계약을 체결합니다.</p>
         </li>
         <li class="step">
           <span class="step-num">06</span>
-          <h2 class="step-title">타일 · 도배 · 바닥 · 도장 <span class="step-en">Finish</span></h2>
-          <p class="step-desc">마감 라인·수평·색감 점검</p>
+          <h2 class="step-title">시공 및 현장 관리<span class="step-en">CONSTRUCTION</span></h2>
+          <p class="step-desc">확정된 설계안을 바탕으로 공정별 전문 시공을 진행하며, 작업 일정과 시공 품질을 체계적으로 관리하고 고객과 지속적으로 소통합니다.</p>
         </li>
         <li class="step">
           <span class="step-num">07</span>
-          <h2 class="step-title">가구 · 조명 · 최종 점검 <span class="step-en">Handover</span></h2>
-          <p class="step-desc">준공 청소·하드웨어 체크·인수인계</p>
-        </li>
-        <li class="step">
-          <span class="step-num">08</span>
-          <h2 class="step-title">사후 관리 (A/S) <span class="step-en">Aftercare</span></h2>
-          <p class="step-desc">입주 후 하자 점검 및 대응</p>
+          <h2 class="step-title">준공 검수 및 사후관리<span class="step-en">HANDOVER &amp; AFTERCARE</span></h2>
+          <p class="step-desc">공사 완료 후 시공 상태와 마감 품질, 각종 설비의 작동 여부 등을 종합적으로 검수하고, 인수인계부터 입주 후 사후관리까지 책임감 있게 진행합니다.</p>
         </li>
       </ol>
       <div class="process-cta">
-        <p>상담 신청서를 남겨 주시면 1~2주 이내에 가견적과 함께 연락드립니다.</p>
-        <a class="btn btn-dark" href="#contact">상담 신청하기 <span class="arr" aria-hidden="true">→</span></a>
+        <p>사전 상담 신청서를 작성해 주시면 고객님의 프로젝트를 충분히 검토한 후 개별 연락드리겠습니다.</p>
+        <a class="btn btn-dark btn-pill" href="#contact">상담 신청하기 <span class="arr" aria-hidden="true">→</span></a>
       </div>
-
-      <section class="how" aria-labelledby="howTitle">
-        <header class="sec-head">
-          <h2 class="sec-title" id="howTitle">일하는 방식</h2>
-          <p class="sec-sub">현장에서 지키는 세 가지 기준입니다.</p>
-        </header>
-        <ol class="how-grid">
-          <li class="how-item">
-            <p class="how-num">01</p>
-            <h3 class="how-title">현장 중심</h3>
-            <p class="how-desc">도면만 보지 않고 실제 치수와 설비, 천장고, 배관을 먼저 확인합니다.</p>
-          </li>
-          <li class="how-item">
-            <p class="how-num">02</p>
-            <h3 class="how-title">단계별 확인</h3>
-            <p class="how-desc">각 공정마다 마감 라인과 수평, 색감을 단계별로 점검합니다.</p>
-          </li>
-          <li class="how-item">
-            <p class="how-num">03</p>
-            <h3 class="how-title">끝까지 관리</h3>
-            <p class="how-desc">준공 청소와 하드웨어 체크, 인수인계부터 입주 후 하자 대응까지 이어집니다.</p>
-          </li>
-        </ol>
-      </section>
-
-      <section class="faq" aria-labelledby="faqTitle">
-        <header class="sec-head">
-          <h2 class="sec-title" id="faqTitle">자주 묻는 질문</h2>
-        </header>
-        <div class="faq-list">
-          <details>
-            <summary>상담 신청 후 답변까지 얼마나 걸리나요?</summary>
-            <p class="faq-a">상담 신청서를 확인한 뒤 1~2주 이내에 가견적과 함께 연락드립니다.</p>
-          </details>
-          <details>
-            <summary>상담은 어떻게 접수하나요?</summary>
-            <p class="faq-a">상담 페이지의 신청서를 작성해 주시면 됩니다. 평면도·현장 사진·참고 이미지가 있으면 함께 정리해 주세요.</p>
-          </details>
-          <details>
-            <summary>현장 실측은 어떻게 진행되나요?</summary>
-            <p class="faq-a">실측 미팅에서 실제 치수와 설비, 천장고, 배관을 점검하고 디자인 방향과 자재를 함께 정리합니다.</p>
-          </details>
-          <details>
-            <summary>공사 후 하자가 생기면 어떻게 하나요?</summary>
-            <p class="faq-a">입주 후 하자 점검 및 대응을 사후 관리(A/S) 단계에서 안내드립니다.</p>
-          </details>
-        </div>
-      </section>
     </div>
   </section>
 

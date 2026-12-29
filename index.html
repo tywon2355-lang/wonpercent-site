@@ -373,6 +373,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .ed-disc { display: grid; gap: 8px; align-content: start; min-width: 0; padding-top: 16px; border-top: 1px solid #1A1A1A; }
 @media (min-width: 900px) { .ed-disc { padding-top: 20px; } }
 .ed-disc-num { font-size: 12px; font-weight: 700; letter-spacing: .08em; line-height: 1.4; color: var(--faint); font-variant-numeric: tabular-nums; }
+.ed-disc-en { font-size: 11px; font-weight: 600; letter-spacing: .14em; line-height: 1.4; text-transform: uppercase; color: var(--faint); }
 .ed-disc-title { font-size: clamp(16px, 1.5vw, 19px); font-weight: 700; line-height: 1.3; letter-spacing: -0.025em; color: var(--ink); }
 .ed-disc-desc { font-size: 14px; line-height: 1.65; color: var(--muted); }
 
@@ -860,34 +861,38 @@ select.control option { color: var(--ink); }
       </div>
     </section>
 
-    <!-- 3. Core Disciplines · 원퍼센트가 보는 4가지 기준 -->
+    <!-- 3. Core Disciplines · 원퍼센트가 타협하지 않는 4가지 기준 -->
     <section class="ed ed-disc" aria-labelledby="homeDisciplines">
       <div class="wrap">
         <header class="ed-disc-head">
           <p class="ed-eyebrow">Core Disciplines</p>
-          <h2 class="ed-h2" id="homeDisciplines">원퍼센트가 보는 4가지 기준</h2>
-          <p class="ed-lede">보이지 않는 부분까지 기준을 세워야 마지막 마감이 흔들리지 않습니다.</p>
+          <h2 class="ed-h2" id="homeDisciplines">원퍼센트가 타협하지 않는 4가지 기준</h2>
+          <p class="ed-lede">좋은 인테리어는 단순히 아름다운 공간을 만드는 것이 아닙니다. 설계부터 기초 공사, 마지막 마감까지 모든 과정에서 완성도를 높입니다.</p>
         </header>
         <ol class="ed-disc-grid">
           <li class="ed-disc">
             <span class="ed-disc-num">01</span>
-            <h3 class="ed-disc-title">Spatial Layout</h3>
-            <p class="ed-disc-desc">생활 패턴과 가구 치수에서 출발하는 동선 설계</p>
+            <p class="ed-disc-en">Space Planning</p>
+            <h3 class="ed-disc-title">효율적인 공간 설계</h3>
+            <p class="ed-disc-desc">고객의 생활 방식과 공간의 특성을 고려한 동선, 가구 배치 및 수납 계획</p>
           </li>
           <li class="ed-disc">
             <span class="ed-disc-num">02</span>
-            <h3 class="ed-disc-title">Light &amp; Tone</h3>
-            <p class="ed-disc-desc">자연광과 간접조명의 온도, 마감재 질감의 균형</p>
+            <p class="ed-disc-en">Design Balance</p>
+            <h3 class="ed-disc-title">조화로운 디자인</h3>
+            <p class="ed-disc-desc">조명, 색감, 소재와 비례의 균형을 통한 일관성 있는 공간 구현</p>
           </li>
           <li class="ed-disc">
             <span class="ed-disc-num">03</span>
-            <h3 class="ed-disc-title">Structure &amp; MEP</h3>
-            <p class="ed-disc-desc">눈에 보이지 않는 단열·설비·전기·방수의 기초 완성도</p>
+            <p class="ed-disc-en">Construction Quality</p>
+            <h3 class="ed-disc-title">신뢰할 수 있는 시공</h3>
+            <p class="ed-disc-desc">전기, 설비, 단열, 방수 등 보이지 않는 기초 공사까지 철저한 품질 관리</p>
           </li>
           <li class="ed-disc">
             <span class="ed-disc-num">04</span>
-            <h3 class="ed-disc-title">Millimeter Finish</h3>
-            <p class="ed-disc-desc">타일 줄눈, 문선, 걸레받이, 실리콘 라인의 마지막 1%</p>
+            <p class="ed-disc-en">Finishing Detail</p>
+            <h3 class="ed-disc-title">정교한 마감 완성도</h3>
+            <p class="ed-disc-desc">자재의 접합부부터 마감 라인까지 공간의 가치를 결정하는 마지막 1%의 디테일</p>
           </li>
         </ol>
       </div>
@@ -903,7 +908,7 @@ select.control option { color: var(--ink); }
         </header>
         <ol class="ed-works-grid">
           <li>
-            <a class="ed-work" href="#project/1" aria-label="01 청담삼성 51py 상세 보기">
+            <a class="ed-work" href="#project/1" aria-label="01 청담래미안 51py 상세 보기">
               <span class="ed-frame ed-work-frame" aria-hidden="true">
                 <span class="ed-frame-box"></span>
                 <img class="ed-wm" src="logo-wonpct.png" alt="" width="1055" height="267">
@@ -911,7 +916,7 @@ select.control option { color: var(--ink); }
               </span>
               <span class="ed-work-body">
                 <span class="ed-work-top"><span class="ed-work-num">01</span><span class="ed-work-arrow" aria-hidden="true">→</span></span>
-                <span class="ed-work-name">청담삼성 51py</span>
+                <span class="ed-work-name">청담래미안 51py</span>
                 <span class="ed-work-meta">주거 · 아파트 · 51py</span>
               </span>
             </a>
@@ -1160,7 +1165,7 @@ select.control option { color: var(--ink); }
         </figure>
         <div class="detail-info">
           <p class="detail-count" id="pjCount">01</p>
-          <h1 class="detail-title" id="pjTitle">청담삼성 51py</h1>
+          <h1 class="detail-title" id="pjTitle">청담래미안 51py</h1>
           <dl class="detail-facts">
             <div><dt>구분</dt><dd id="pjCat">주거</dd></div>
             <div><dt>유형</dt><dd id="pjType">주거 · 아파트</dd></div>
@@ -1417,7 +1422,7 @@ select.control option { color: var(--ink); }
 
   /* ── 포트폴리오 현장 데이터 (순서 고정) ── */
   var PROJECTS = [
-    { name: '청담삼성 51py', py: '51py', type: '주거 · 아파트', cat: 'apt' },
+    { name: '청담래미안 51py', py: '51py', type: '주거 · 아파트', cat: 'apt' },
     { name: '역삼이스타빌 32py', py: '32py', type: '주거 · 오피스텔/아파트', cat: 'apt' },
     { name: '현암동주택 40py', py: '40py', type: '주택', cat: 'house' },
     { name: '염창동아3차 22py A타입', py: '22py', type: '주거 · 아파트', cat: 'apt' },

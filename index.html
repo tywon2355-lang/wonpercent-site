@@ -699,6 +699,22 @@ textarea.control { min-height: 150px; resize: vertical; }
 .chip input:checked + span { background: var(--ink); border-color: var(--ink); color: #fff; font-weight: 600; }
 .chip input:focus-visible { outline: none; }
 .chip input:focus-visible + span { outline: 2px solid #1A1A1A; outline-offset: 2px; }
+.range-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.range { position: relative; display: flex; min-width: 0; }
+.range input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.range span {
+  display: flex; align-items: center; justify-content: center; width: 100%;
+  min-height: 52px; padding: 8px 6px; text-align: center;
+  border: 1px solid #CFCFCF; border-radius: 3px; background: #fff;
+  font-size: clamp(12.5px, 3.45vw, 14.5px); font-weight: 500; line-height: 1.35; letter-spacing: -0.03em; color: var(--ink-2);
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+  pointer-events: none;
+}
+.range input:checked + span { background: var(--ink); border-color: var(--ink); color: #fff; font-weight: 600; }
+.range input:focus-visible { outline: none; }
+.range input:focus-visible + span { outline: 2px solid #1A1A1A; outline-offset: 2px; }
+.range input[aria-invalid="true"] + span { border-color: var(--err); }
+@media (min-width: 560px) { .range-grid { gap: 10px; } .range span { font-size: 14.5px; } }
 .agree-label {
   display: flex; align-items: flex-start; gap: 10px; min-height: 44px; padding-top: 4px;
   font-size: 14.5px; font-weight: 600; color: var(--ink); cursor: pointer;
@@ -1343,9 +1359,19 @@ textarea.control { min-height: 150px; resize: vertical; }
           <section class="fsec" aria-labelledby="fsec3">
             <h2 class="fsec-title" id="fsec3">3. 공사 예산</h2>
             <div class="field" data-f>
-              <label class="field-label" for="fBudget">희망 공사 예산 <span class="tag req">필수</span></label>
-              <input class="control" id="fBudget" name="budget" type="text" placeholder="예: 4,000만 원" aria-describedby="helpBudget errBudget" required>
-              <p class="field-help" id="helpBudget">정확하지 않더라도 현재 계획하고 계신 공사 예산을 작성해 주세요.</p>
+              <p class="field-label" id="lblBudget">희망 공사 예산 <span class="tag req">필수</span></p>
+              <div class="range-grid" role="radiogroup" aria-labelledby="lblBudget" aria-required="true" aria-describedby="helpBudget errBudget">
+                <label class="range"><input type="radio" id="fBudget1" name="budgetRange" value="3,000만 원 미만"><span>3,000만 원 미만</span></label>
+                <label class="range"><input type="radio" id="fBudget2" name="budgetRange" value="3,000만~4,000만 원"><span>3,000만~4,000만 원</span></label>
+                <label class="range"><input type="radio" id="fBudget3" name="budgetRange" value="4,000만~5,000만 원"><span>4,000만~5,000만 원</span></label>
+                <label class="range"><input type="radio" id="fBudget4" name="budgetRange" value="5,000만~6,000만 원"><span>5,000만~6,000만 원</span></label>
+                <label class="range"><input type="radio" id="fBudget5" name="budgetRange" value="6,000만~7,000만 원"><span>6,000만~7,000만 원</span></label>
+                <label class="range"><input type="radio" id="fBudget6" name="budgetRange" value="7,000만~8,000만 원"><span>7,000만~8,000만 원</span></label>
+                <label class="range"><input type="radio" id="fBudget7" name="budgetRange" value="8,000만~9,000만 원"><span>8,000만~9,000만 원</span></label>
+                <label class="range"><input type="radio" id="fBudget8" name="budgetRange" value="9,000만~1억 원"><span>9,000만~1억 원</span></label>
+                <label class="range"><input type="radio" id="fBudget9" name="budgetRange" value="1억 원 이상"><span>1억 원 이상</span></label>
+              </div>
+              <p class="field-help" id="helpBudget">현재 계획하고 계신 공사 예산에 가장 가까운 구간을 선택해 주세요.</p>
               <p class="err" id="errBudget" role="alert" hidden></p>
             </div>
             <div class="field" data-f>
@@ -1899,7 +1925,7 @@ textarea.control { min-height: 150px; resize: vertical; }
     var name = val('fName'), phone = val('fPhone'), addr = val('fAddr'), area = val('fArea');
     var schedule = val('fSchedule'), moveIn = val('fMoveIn');
     var status = checkedValue('siteStatus');
-    var budget = val('fBudget');
+    var budget = checkedValue('budgetRange');
     var flex = checkedValue('budgetFlex');
     var priorities = checkedValues('priorities');
 
@@ -1916,11 +1942,7 @@ textarea.control { min-height: 150px; resize: vertical; }
     if (!schedule) fail('errSchedule', '공사 희망 시기를 입력해 주세요. 예: 2027년 3월 초', [$('#fSchedule')]);
     if (!moveIn) fail('errMoveIn', '입주 예정일을 입력해 주세요. 예: 2027년 4월 말 / 미정', [$('#fMoveIn')]);
     if (!status) fail('errStatus', '현재 현장 상태를 선택해 주세요.', [$('#fStatus1')]);
-    if (!budget) {
-      fail('errBudget', '희망 공사 예산을 입력해 주세요. 기준이 될 금액을 꼭 적어 주세요.', [$('#fBudget')]);
-    } else if (!/[0-9]/.test(budget)) {
-      fail('errBudget', '예산은 미정·모름 없이 숫자로 입력해 주세요. 예: 4,000만 원', [$('#fBudget')]);
-    }
+    if (!budget) fail('errBudget', '희망 공사 예산 구간을 선택해 주세요.', $$('input[name="budgetRange"]', form));
     if (!flex) fail('errFlex', '예산 조정 가능 여부를 선택해 주세요.', [$('#fFlex1')]);
     if (!priorities.length) fail('errPriorities', '가장 중요하게 생각하는 부분을 1개 이상 선택해 주세요.', [$('#fPri1')]);
     if (!$('#fAgree').checked) fail('errAgree', '개인정보 수집·이용에 동의해 주세요.', [$('#fAgree')]);
@@ -2016,7 +2038,7 @@ textarea.control { min-height: 150px; resize: vertical; }
         schedule: val('fSchedule'),
         moveIn: val('fMoveIn'),
         siteStatus: checkedValue('siteStatus'),
-        budget: val('fBudget'),
+        budget: checkedValue('budgetRange'),
         budgetFlex: checkedValue('budgetFlex'),
         priorities: checkedValues('priorities'),
         message: val('fMessage'),

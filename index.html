@@ -399,23 +399,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 .ed-works-all { margin-top: clamp(24px, 3vw, 40px); padding-top: 8px; border-top: 1px solid var(--line); }
 
-/* 5) Studio Standard Band — 1%차이 */
-.ed-standard-grid { display: grid; gap: clamp(26px, 4vw, 52px); }
-@media (min-width: 900px) {
-  .ed-standard-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(40px, 5.5vw, 88px); align-items: start; }
-}
-.ed-standard-copy { display: grid; gap: 16px; justify-items: start; align-content: start; min-width: 0; }
-.ed-standard-head { display: flex; align-items: baseline; gap: 8px 14px; flex-wrap: wrap; }
-.ed-standard-title { font-size: clamp(26px, 3vw, 44px); font-weight: 700; line-height: 1.15; letter-spacing: -0.04em; }
-.ed-standard-title .pct { font-weight: 800; }
-.ed-standard-sign { font-size: clamp(15px, 1.6vw, 22px); font-weight: 600; line-height: 1.15; letter-spacing: -0.03em; color: var(--ink); white-space: nowrap; }
-.ed-standard-media { display: grid; gap: 18px; min-width: 0; }
-.ed-standard-list { display: grid; grid-template-columns: 1fr; border-top: 1px solid #1A1A1A; }
-@media (min-width: 560px) { .ed-standard-list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; } }
-.ed-standard-list li { display: flex; align-items: baseline; gap: 12px; min-width: 0; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; font-weight: 500; color: var(--ink); }
-.ed-standard-i { min-width: 20px; font-size: 11.5px; font-weight: 700; letter-spacing: .08em; color: var(--faint); font-variant-numeric: tabular-nums; }
-
-/* 6) Minimal Closing CTA */
+/* 5) Minimal Closing CTA */
 .ed-closing { text-align: center; }
 .ed-closing-inner { display: grid; gap: 20px; justify-items: center; }
 .ed-closing-title {
@@ -957,34 +941,7 @@ select.control option { color: var(--ink); }
       </div>
     </section>
 
-    <!-- 5. Studio Standard Band · 1%차이 -->
-    <section class="ed ed-standard" aria-labelledby="homeStandard">
-      <div class="wrap ed-standard-grid">
-        <div class="ed-standard-copy">
-          <p class="ed-eyebrow">Studio Standard</p>
-          <div class="ed-standard-head">
-            <h2 class="ed-standard-title" id="homeStandard"><span class="pct">1%</span>차이</h2>
-            <span class="ed-standard-sign">원퍼센트 인테리어</span>
-          </div>
-          <p class="ed-lede">같은 자재를 써도 시간이 지나면 차이가 납니다. 간접조명이 처지지 않게, 도어 결이 이어지게, 핸들이 수평이게. 준공 전 마지막 점검에서 그 1%를 다시 봅니다.</p>
-        </div>
-        <div class="ed-standard-media">
-          <figure class="ed-frame ed-frame--wide" aria-hidden="true">
-            <span class="ed-frame-box"></span>
-            <img class="ed-wm" src="logo-wonpct.png" alt="" width="1055" height="267">
-            <span class="ed-ratio"><span class="ed-ratio-w">16 : 10</span><span class="ed-ratio-n">4 : 3</span></span>
-          </figure>
-          <ol class="ed-standard-list">
-            <li><span class="ed-standard-i">01</span><span>도어 결 · 하드웨어 수평</span></li>
-            <li><span class="ed-standard-i">02</span><span>간접조명 라인</span></li>
-            <li><span class="ed-standard-i">03</span><span>타일 줄눈 · 실리콘 마감</span></li>
-            <li><span class="ed-standard-i">04</span><span>매입등 정렬 · 조도</span></li>
-          </ol>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. Minimal Closing CTA -->
+    <!-- 5. Minimal Closing CTA -->
     <section class="ed ed-closing" aria-labelledby="homeClosing">
       <div class="wrap ed-closing-inner">
         <p class="ed-eyebrow">Contact</p>

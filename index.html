@@ -382,17 +382,16 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 .ed-works-all { margin-top: clamp(24px, 3vw, 40px); padding-top: 8px; border-top: 1px solid var(--line); }
 
-/* 5) Studio Standard Band — 1%의 차이 */
+/* 5) Studio Standard Band — 1%차이 */
 .ed-standard-grid { display: grid; gap: clamp(26px, 4vw, 52px); }
 @media (min-width: 900px) {
   .ed-standard-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(40px, 5.5vw, 88px); align-items: start; }
 }
 .ed-standard-copy { display: grid; gap: 16px; justify-items: start; align-content: start; min-width: 0; }
-.ed-standard-head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.ed-standard-head { display: flex; align-items: baseline; gap: 8px 14px; flex-wrap: wrap; }
 .ed-standard-title { font-size: clamp(26px, 3vw, 44px); font-weight: 700; line-height: 1.15; letter-spacing: -0.04em; }
 .ed-standard-title .pct { font-weight: 800; }
-.ed-standard-mark { display: block; width: auto; height: 22px; opacity: .85; }
-@media (min-width: 768px) { .ed-standard-mark { height: 30px; } }
+.ed-standard-sign { font-size: clamp(15px, 1.6vw, 22px); font-weight: 600; line-height: 1.15; letter-spacing: -0.03em; color: var(--ink); white-space: nowrap; }
 .ed-standard-media { display: grid; gap: 18px; min-width: 0; }
 .ed-standard-list { display: grid; grid-template-columns: 1fr; border-top: 1px solid #1A1A1A; }
 @media (min-width: 560px) { .ed-standard-list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; } }
@@ -939,7 +938,7 @@ select.control option { color: var(--ink); }
             </a>
           </li>
           <li>
-            <a class="ed-work" href="#project/3" aria-label="03 여주현암동 목조주택 40py 상세 보기">
+            <a class="ed-work" href="#project/3" aria-label="03 현암동주택 40py 상세 보기">
               <span class="ed-frame ed-work-frame" aria-hidden="true">
                 <span class="ed-frame-box"></span>
                 <img class="ed-wm" src="logo-wonpct.png" alt="" width="1055" height="267">
@@ -947,7 +946,7 @@ select.control option { color: var(--ink); }
               </span>
               <span class="ed-work-body">
                 <span class="ed-work-top"><span class="ed-work-num">03</span><span class="ed-work-arrow" aria-hidden="true">→</span></span>
-                <span class="ed-work-name">여주현암동 목조주택 40py</span>
+                <span class="ed-work-name">현암동주택 40py</span>
                 <span class="ed-work-meta">주택 · 40py</span>
               </span>
             </a>
@@ -959,14 +958,14 @@ select.control option { color: var(--ink); }
       </div>
     </section>
 
-    <!-- 5. Studio Standard Band · 1%의 차이 -->
+    <!-- 5. Studio Standard Band · 1%차이 -->
     <section class="ed ed-standard" aria-labelledby="homeStandard">
       <div class="wrap ed-standard-grid">
         <div class="ed-standard-copy">
           <p class="ed-eyebrow">Studio Standard</p>
           <div class="ed-standard-head">
-            <h2 class="ed-standard-title" id="homeStandard"><span class="pct">1%</span>의 차이</h2>
-            <img class="ed-standard-mark" src="logo-wonpct.png" alt="" aria-hidden="true" width="1055" height="267">
+            <h2 class="ed-standard-title" id="homeStandard"><span class="pct">1%</span>차이</h2>
+            <span class="ed-standard-sign">원퍼센트 인테리어</span>
           </div>
           <p class="ed-lede">같은 자재를 써도 시간이 지나면 차이가 납니다. 간접조명이 처지지 않게, 도어 결이 이어지게, 핸들이 수평이게. 준공 전 마지막 점검에서 그 1%를 다시 봅니다.</p>
         </div>
@@ -1427,7 +1426,7 @@ select.control option { color: var(--ink); }
   var PROJECTS = [
     { name: '청담삼성 51py', py: '51py', type: '주거 · 아파트', cat: 'apt' },
     { name: '역삼이스타빌 32py', py: '32py', type: '주거 · 오피스텔/아파트', cat: 'apt' },
-    { name: '여주현암동 목조주택 40py', py: '40py', type: '주택', cat: 'house' },
+    { name: '현암동주택 40py', py: '40py', type: '주택', cat: 'house' },
     { name: '염창동아3차 22py A타입', py: '22py', type: '주거 · 아파트', cat: 'apt' },
     { name: '염창동아3차 22py B타입', py: '22py', type: '주거 · 아파트', cat: 'apt' },
     { name: '신도림동아1차 32py', py: '32py', type: '주거 · 아파트', cat: 'apt' },

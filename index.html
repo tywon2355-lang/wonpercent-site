@@ -632,11 +632,14 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .guide-list { margin-top: 8px; display: grid; gap: 4px; font-size: 14px; line-height: 1.6; color: var(--muted); }
 .guide-list li { position: relative; padding-left: 12px; }
 .guide-list li::before { content: "·"; position: absolute; left: 0; color: var(--faint); }
-.cform { display: grid; gap: 22px; padding-top: clamp(6px, 1.2vw, 14px); }
-.frow { display: grid; gap: 22px; }
-@media (min-width: 640px) { .frow { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; } }
+.cform { display: grid; gap: clamp(24px, 3vw, 34px); padding-top: clamp(6px, 1.2vw, 14px); }
+.fsec { display: grid; gap: 20px; min-width: 0; }
+.fsec + .fsec { padding-top: clamp(22px, 3vw, 32px); border-top: 1px solid var(--line); }
+.fsec-title { font-size: clamp(19px, 2.1vw, 23px); font-weight: 700; line-height: 1.3; letter-spacing: -0.035em; color: var(--ink); }
+.frow { display: grid; gap: 20px; }
+@media (min-width: 640px) { .frow { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 20px; } }
 .field { display: grid; gap: 8px; min-width: 0; align-content: start; }
-.field-label { display: flex; align-items: center; gap: 8px; font-size: 14.5px; font-weight: 600; color: var(--ink); }
+.field-label { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 14.5px; font-weight: 600; color: var(--ink); }
 .tag {
   padding: 1px 6px; border: 1px solid #D9D9D9; border-radius: 2px;
   font-size: 11.5px; font-weight: 500; line-height: 1.5; letter-spacing: 0; color: #777;
@@ -652,16 +655,50 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .control::placeholder { color: #9A9A9A; }
 .control:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
 textarea.control { min-height: 150px; resize: vertical; }
-select.control {
-  padding-right: 42px; cursor: pointer;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231A1A1A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-  background-repeat: no-repeat; background-position: right 14px center; background-size: 14px;
-}
-select.control.is-empty { color: #8A8A8A; }
-select.control option { color: var(--ink); }
 .control[aria-invalid="true"] { border-color: var(--err); box-shadow: 0 0 0 1px var(--err); }
 .err { font-size: 13px; font-weight: 500; line-height: 1.5; color: var(--err); }
-.field-help { font-size: 12.5px; line-height: 1.55; color: #777; }
+.field-help { font-size: 13px; line-height: 1.55; color: #777; }
+.opt-list { display: grid; gap: 2px; }
+.opt {
+  display: flex; align-items: flex-start; gap: 10px;
+  min-height: 44px; padding: 9px 0;
+  font-size: 15px; line-height: 1.5; letter-spacing: -0.015em; color: var(--ink-2);
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.opt input {
+  flex: none; width: 22px; height: 22px; margin: 0;
+  -webkit-appearance: none; appearance: none;
+  border: 1.5px solid #B0B0B0; border-radius: 50%; background: #fff;
+  cursor: pointer;
+  transition: border-color .15s ease, background-color .15s ease;
+}
+.opt input[type="checkbox"] { border-radius: 3px; }
+.opt input[type="radio"]:checked {
+  border-color: var(--ink);
+  background-image: radial-gradient(circle at center, var(--ink) 0 5px, #fff 5.5px);
+}
+.opt input[type="checkbox"]:checked {
+  border-color: var(--ink); background-color: var(--ink);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5.5 12.5 4.2 4.2 8.8-9.2'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: center; background-size: 13px;
+}
+.opt input[aria-invalid="true"] { border-color: var(--err); }
+.opt input:checked + span { color: var(--ink); font-weight: 600; }
+.chk-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 8px; }
+@media (min-width: 560px) { .chk-grid { column-gap: 16px; } }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { position: relative; display: inline-flex; }
+.chip input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.chip span {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px;
+  border: 1px solid #CFCFCF; border-radius: 999px; background: #fff;
+  font-size: 14.5px; font-weight: 500; letter-spacing: -0.015em; color: var(--ink-2);
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+  pointer-events: none;
+}
+.chip input:checked + span { background: var(--ink); border-color: var(--ink); color: #fff; font-weight: 600; }
+.chip input:focus-visible { outline: none; }
+.chip input:focus-visible + span { outline: 2px solid #1A1A1A; outline-offset: 2px; }
 .agree-label {
   display: flex; align-items: flex-start; gap: 10px; min-height: 44px; padding-top: 4px;
   font-size: 14.5px; font-weight: 600; color: var(--ink); cursor: pointer;
@@ -1249,117 +1286,131 @@ select.control option { color: var(--ink); }
           </div>
         </div>
         <form class="cform" id="inquiryForm" novalidate>
-          <div class="frow">
-            <div class="field">
-              <label class="field-label" for="fName">이름 <span class="tag req">필수</span></label>
-              <input class="control" id="fName" name="name" type="text" autocomplete="name" aria-describedby="errName" required>
-              <p class="err" id="errName" role="alert" hidden></p>
+          <section class="fsec" aria-labelledby="fsec1">
+            <h2 class="fsec-title" id="fsec1">1. 기본 정보</h2>
+            <div class="frow">
+              <div class="field" data-f>
+                <label class="field-label" for="fName">성함 <span class="tag req">필수</span></label>
+                <input class="control" id="fName" name="name" type="text" autocomplete="name" placeholder="성함을 입력해 주세요." aria-describedby="errName" required>
+                <p class="err" id="errName" role="alert" hidden></p>
+              </div>
+              <div class="field" data-f>
+                <label class="field-label" for="fPhone">연락처 <span class="tag req">필수</span></label>
+                <input class="control" id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" aria-describedby="errPhone" required>
+                <p class="err" id="errPhone" role="alert" hidden></p>
+              </div>
             </div>
-            <div class="field">
-              <label class="field-label" for="fPhone">연락처 <span class="tag req">필수</span></label>
-              <input class="control" id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" aria-describedby="errPhone" required>
-              <p class="err" id="errPhone" role="alert" hidden></p>
+            <div class="frow">
+              <div class="field" data-f>
+                <label class="field-label" for="fAddr">시공 지역 및 아파트명 <span class="tag req">필수</span></label>
+                <input class="control" id="fAddr" name="address" type="text" autocomplete="street-address" placeholder="예: 서울시 강서구 염창동아3차" aria-describedby="errAddr" required>
+                <p class="err" id="errAddr" role="alert" hidden></p>
+              </div>
+              <div class="field" data-f>
+                <label class="field-label" for="fArea">공급면적(평형) <span class="tag req">필수</span></label>
+                <input class="control" id="fArea" name="area" type="text" placeholder="예: 32평" aria-describedby="errArea" required>
+                <p class="err" id="errArea" role="alert" hidden></p>
+              </div>
             </div>
-          </div>
+          </section>
 
-          <div class="field">
-            <label class="field-label" for="fAddr">현장 주소 / 아파트명 <span class="tag req">필수</span></label>
-            <input class="control" id="fAddr" name="address" type="text" autocomplete="street-address" placeholder="예: 염창동아3차 22py 101동 1203호" aria-describedby="errAddr" required>
-            <p class="err" id="errAddr" role="alert" hidden></p>
-          </div>
-
-          <div class="frow">
-            <div class="field">
-              <label class="field-label" for="fSpace">평형 / 공간 유형 <span class="tag">선택</span></label>
-              <select class="control is-empty" id="fSpace" name="spaceType">
-                <option value="">선택해 주세요</option>
-                <option value="20평대">20평대</option>
-                <option value="30평대">30평대</option>
-                <option value="40평 이상">40평 이상</option>
-                <option value="주택">주택</option>
-                <option value="상가">상가</option>
-              </select>
+          <section class="fsec" aria-labelledby="fsec2">
+            <h2 class="fsec-title" id="fsec2">2. 공사 일정 및 현장 정보</h2>
+            <div class="frow">
+              <div class="field" data-f>
+                <label class="field-label" for="fSchedule">공사 희망 시기 <span class="tag req">필수</span></label>
+                <input class="control" id="fSchedule" name="schedule" type="text" placeholder="예: 2027년 3월 초" aria-describedby="errSchedule" required>
+                <p class="err" id="errSchedule" role="alert" hidden></p>
+              </div>
+              <div class="field" data-f>
+                <label class="field-label" for="fMoveIn">입주 예정일 <span class="tag req">필수</span></label>
+                <input class="control" id="fMoveIn" name="moveIn" type="text" placeholder="예: 2027년 4월 말 / 미정" aria-describedby="errMoveIn" required>
+                <p class="err" id="errMoveIn" role="alert" hidden></p>
+              </div>
             </div>
-            <div class="field">
-              <label class="field-label" for="fStyle">선호 스타일 <span class="tag">선택</span></label>
-              <select class="control is-empty" id="fStyle" name="style">
-                <option value="">선택해 주세요</option>
-                <option value="모던 · 미니멀">모던 · 미니멀</option>
-                <option value="내추럴 · 우드">내추럴 · 우드</option>
-                <option value="클래식 · 호텔 라이크">클래식 · 호텔 라이크</option>
-                <option value="아직 미정">아직 미정</option>
-              </select>
+            <div class="field" data-f>
+              <p class="field-label" id="lblStatus">현재 현장 상태 <span class="tag req">필수</span></p>
+              <div class="opt-list" role="radiogroup" aria-labelledby="lblStatus" aria-required="true" aria-describedby="errStatus">
+                <label class="opt"><input type="radio" id="fStatus1" name="siteStatus" value="매매 또는 임대차 계약 완료"><span>매매 또는 임대차 계약 완료</span></label>
+                <label class="opt"><input type="radio" id="fStatus2" name="siteStatus" value="계약 진행 예정"><span>계약 진행 예정</span></label>
+                <label class="opt"><input type="radio" id="fStatus3" name="siteStatus" value="현재 거주 중 (공사 기간 중 퇴거 가능)"><span>현재 거주 중 (공사 기간 중 퇴거 가능)</span></label>
+                <label class="opt"><input type="radio" id="fStatus4" name="siteStatus" value="현재 거주 중 (퇴거 어려움)"><span>현재 거주 중 (퇴거 어려움)</span></label>
+              </div>
+              <p class="err" id="errStatus" role="alert" hidden></p>
             </div>
-          </div>
+          </section>
 
-          <div class="frow">
-            <div class="field">
-              <label class="field-label" for="fBudget">예산 <span class="tag req">필수</span></label>
-              <input class="control" id="fBudget" name="budget" type="text" placeholder="예: 3,500만 원" aria-describedby="helpBudget errBudget" required>
-              <p class="field-help" id="helpBudget">정확하지 않더라도 대략적인 기준 금액을 입력해 주세요. (미정/모름 제외)</p>
+          <section class="fsec" aria-labelledby="fsec3">
+            <h2 class="fsec-title" id="fsec3">3. 공사 예산</h2>
+            <div class="field" data-f>
+              <label class="field-label" for="fBudget">희망 공사 예산 <span class="tag req">필수</span></label>
+              <input class="control" id="fBudget" name="budget" type="text" placeholder="예: 4,000만 원" aria-describedby="helpBudget errBudget" required>
+              <p class="field-help" id="helpBudget">정확하지 않더라도 현재 계획하고 계신 공사 예산을 작성해 주세요.</p>
               <p class="err" id="errBudget" role="alert" hidden></p>
             </div>
-            <div class="field">
-              <label class="field-label" for="fSchedule">공사 희망 시기 <span class="tag req">필수</span></label>
-              <input class="control" id="fSchedule" name="schedule" type="text" placeholder="예: 2027년 3월" aria-describedby="errSchedule" required>
-              <p class="err" id="errSchedule" role="alert" hidden></p>
-            </div>
-          </div>
-
-          <div class="frow">
-            <div class="field">
-              <label class="field-label" for="fPurpose">이사·공사 목적 <span class="tag">선택</span></label>
-              <select class="control is-empty" id="fPurpose" name="purpose">
-                <option value="">선택해 주세요</option>
-                <option value="거주 목적">거주 목적</option>
-                <option value="임대·매도 준비">임대·매도 준비</option>
-                <option value="기타">기타</option>
-              </select>
-            </div>
-            <div class="field">
-              <label class="field-label" for="fScope">공사 범위 <span class="tag">선택</span></label>
-              <select class="control is-empty" id="fScope" name="scope">
-                <option value="">선택해 주세요</option>
-                <option value="전체 인테리어">전체 인테리어</option>
-                <option value="부분 시공">부분 시공</option>
-                <option value="아직 미정">아직 미정</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="field">
-            <label class="field-label" for="fLiving">거주 예정 인원 / 생활 방식 <span class="tag">선택</span></label>
-            <input class="control" id="fLiving" name="living" type="text" placeholder="예: 성인 2명 + 반려견 1마리, 재택근무 공간 필요">
-          </div>
-
-          <div class="field">
-            <label class="field-label" for="fMessage">요청 사항 / 참고 내용 <span class="tag">선택</span></label>
-            <textarea class="control" id="fMessage" name="message" rows="5" placeholder="원하시는 분위기, 참고하실 내용, 현재 공간 상태 등을 자유롭게 적어 주세요."></textarea>
-          </div>
-
-          <div class="field">
-            <label class="agree-label" for="fAgree">
-              <input type="checkbox" id="fAgree" name="agree" aria-describedby="errAgree" required>
-              <span>개인정보 수집·이용에 동의합니다. (필수)</span>
-            </label>
-            <details class="privacy">
-              <summary>개인정보 수집·이용 안내</summary>
-              <div class="privacy-body">
-                <ul>
-                  <li><b>수집 목적</b><span>상담 접수 및 응대, 견적 안내</span></li>
-                  <li><b>수집 항목</b><span>이름, 연락처, 현장 주소(아파트명), 평형·공간 유형, 예산, 공사 희망 시기, 이사·공사 목적, 공사 범위, 선호 스타일, 거주 예정 인원·생활 방식, 요청 사항</span></li>
-                  <li><b>보유 기간</b><span>상담 완료 후 1년 (삭제 요청 시 즉시 파기)</span></li>
-                  <li><b>안내</b><span>동의를 거부할 수 있으며, 동의하지 않을 경우 상담 접수가 제한됩니다.</span></li>
-                </ul>
+            <div class="field" data-f>
+              <p class="field-label" id="lblFlex">예산 조정 가능 여부 <span class="tag req">필수</span></p>
+              <div class="opt-list" role="radiogroup" aria-labelledby="lblFlex" aria-required="true" aria-describedby="errFlex">
+                <label class="opt"><input type="radio" id="fFlex1" name="budgetFlex" value="정해진 예산 범위 내에서 진행 희망"><span>정해진 예산 범위 내에서 진행 희망</span></label>
+                <label class="opt"><input type="radio" id="fFlex2" name="budgetFlex" value="공사 범위와 디자인에 따라 일부 조정 가능"><span>공사 범위와 디자인에 따라 일부 조정 가능</span></label>
+                <label class="opt"><input type="radio" id="fFlex3" name="budgetFlex" value="상담 및 제안에 따라 협의 가능"><span>상담 및 제안에 따라 협의 가능</span></label>
               </div>
-            </details>
-            <p class="err" id="errAgree" role="alert" hidden></p>
-          </div>
+              <p class="err" id="errFlex" role="alert" hidden></p>
+            </div>
+          </section>
 
-          <div class="form-actions">
-            <button class="btn btn-dark btn-wide" type="submit">상담 신청서 제출하기</button>
-            <p class="form-note">제출하시면 신청서가 저장되고, 이메일 앱으로 바로 보내실 수 있습니다.</p>
-          </div>
+          <section class="fsec" aria-labelledby="fsec4">
+            <h2 class="fsec-title" id="fsec4">4. 프로젝트 요청사항</h2>
+            <div class="field" data-f>
+              <p class="field-label" id="lblPri">인테리어에서 가장 중요하게 생각하는 부분 <span class="tag req">필수 · 복수 선택</span></p>
+              <div class="chk-grid" role="group" aria-labelledby="lblPri" aria-required="true" aria-describedby="errPriorities">
+                <label class="opt"><input type="checkbox" id="fPri1" name="priorities" value="디자인 및 미적 완성도"><span>디자인 및 미적 완성도</span></label>
+                <label class="opt"><input type="checkbox" id="fPri2" name="priorities" value="합리적인 공사 비용"><span>합리적인 공사 비용</span></label>
+                <label class="opt"><input type="checkbox" id="fPri3" name="priorities" value="공간 활용 및 수납"><span>공간 활용 및 수납</span></label>
+                <label class="opt"><input type="checkbox" id="fPri4" name="priorities" value="자재 및 시공 품질"><span>자재 및 시공 품질</span></label>
+                <label class="opt"><input type="checkbox" id="fPri5" name="priorities" value="생활 편의성"><span>생활 편의성</span></label>
+                <label class="opt"><input type="checkbox" id="fPri6" name="priorities" value="유지관리 및 내구성"><span>유지관리 및 내구성</span></label>
+              </div>
+              <p class="err" id="errPriorities" role="alert" hidden></p>
+            </div>
+            <div class="field" data-f>
+              <label class="field-label" for="fMessage">희망 공사 내용 및 요청사항 <span class="tag">선택</span></label>
+              <textarea class="control" id="fMessage" name="message" rows="5" placeholder="희망하시는 공사 내용, 원하는 분위기, 참고하실 내용 등을 자유롭게 적어 주세요."></textarea>
+            </div>
+            <div class="field" data-f>
+              <p class="field-label" id="lblHeard">원퍼센트를 어디서 알고 오셨나요? <span class="tag">선택</span></p>
+              <div class="chips" role="radiogroup" aria-labelledby="lblHeard">
+                <label class="chip"><input type="radio" id="fHeard1" name="heardFrom" value="인스타그램"><span>인스타그램</span></label>
+                <label class="chip"><input type="radio" id="fHeard2" name="heardFrom" value="네이버 블로그"><span>네이버 블로그</span></label>
+                <label class="chip"><input type="radio" id="fHeard3" name="heardFrom" value="유튜브"><span>유튜브</span></label>
+                <label class="chip"><input type="radio" id="fHeard4" name="heardFrom" value="지인 추천"><span>지인 추천</span></label>
+                <label class="chip"><input type="radio" id="fHeard5" name="heardFrom" value="검색"><span>검색</span></label>
+                <label class="chip"><input type="radio" id="fHeard6" name="heardFrom" value="기타"><span>기타</span></label>
+              </div>
+            </div>
+            <div class="field" data-f>
+              <label class="agree-label" for="fAgree">
+                <input type="checkbox" id="fAgree" name="agree" aria-describedby="errAgree" required>
+                <span>개인정보 수집·이용에 동의합니다. (필수)</span>
+              </label>
+              <details class="privacy">
+                <summary>개인정보 수집·이용 안내</summary>
+                <div class="privacy-body">
+                  <ul>
+                    <li><b>수집 목적</b><span>상담 접수 및 응대, 견적 안내</span></li>
+                    <li><b>수집 항목</b><span>성함, 연락처, 시공 지역 및 아파트명, 공급면적(평형), 공사 희망 시기, 입주 예정일, 현재 현장 상태, 희망 공사 예산, 예산 조정 가능 여부, 중요하게 생각하는 부분, 희망 공사 내용 및 요청사항, 유입 경로</span></li>
+                    <li><b>보유 기간</b><span>상담 완료 후 1년 (삭제 요청 시 즉시 파기)</span></li>
+                    <li><b>안내</b><span>동의를 거부할 수 있으며, 동의하지 않을 경우 상담 접수가 제한됩니다.</span></li>
+                  </ul>
+                </div>
+              </details>
+              <p class="err" id="errAgree" role="alert" hidden></p>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-dark btn-wide" type="submit">사전 상담 신청하기 <span class="arr" aria-hidden="true">→</span></button>
+              <p class="form-note">제출하시면 신청서가 저장되고, 이메일 앱으로 바로 보내실 수 있습니다.</p>
+            </div>
+          </section>
         </form>
 
         <div class="result-card" id="inquiryResult" hidden aria-live="polite">
@@ -1770,15 +1821,11 @@ select.control option { color: var(--ink); }
     }
   });
 
-  /* ── 상담 신청서 (로컬 저장 + 이메일 앱으로 보내기) ── */
+  /* ── 상담 신청서 (4단계 · 로컬 저장 + 이메일 앱으로 보내기) ── */
   var STORE_KEY = 'wp_inquiries_v1';
   var RECIPIENT = 'tywon23@naver.com';
   var form = $('#inquiryForm');
   var result = $('#inquiryResult');
-  var FIELD_ERRORS = {
-    fName: 'errName', fPhone: 'errPhone', fAddr: 'errAddr',
-    fBudget: 'errBudget', fSchedule: 'errSchedule'
-  };
 
   function readInquiries() {
     try {
@@ -1805,69 +1852,107 @@ select.control option { color: var(--ink); }
     return el ? String(el.value || '').trim() : '';
   }
 
-  function setError(fieldId, msg) {
-    var errId = fieldId === 'fAgree' ? 'errAgree' : FIELD_ERRORS[fieldId];
-    var err = errId ? $('#' + errId) : null;
-    var field = $('#' + fieldId);
+  function checkedValue(name) {
+    if (!form) return '';
+    var el = form.querySelector('input[name="' + name + '"]:checked');
+    return el ? el.value : '';
+  }
+
+  function checkedValues(name) {
+    if (!form) return [];
+    return $$('input[name="' + name + '"]:checked', form).map(function (el) { return el.value; });
+  }
+
+  function setError(errId, msg, targets) {
+    var err = $('#' + errId);
     if (!err) return;
     if (msg) {
       err.textContent = msg;
       err.hidden = false;
-      if (field) field.setAttribute('aria-invalid', 'true');
+      (targets || []).forEach(function (el) { if (el) el.setAttribute('aria-invalid', 'true'); });
     } else {
       err.hidden = true;
       err.textContent = '';
-      if (field) field.removeAttribute('aria-invalid');
+      (targets || []).forEach(function (el) { if (el) el.removeAttribute('aria-invalid'); });
     }
   }
 
+  function clearFieldErrors(group) {
+    if (!group) return;
+    $$('.err', group).forEach(function (err) { err.hidden = true; err.textContent = ''; });
+    $$('[aria-invalid="true"]', group).forEach(function (el) { el.removeAttribute('aria-invalid'); });
+  }
+
+  function clearAllErrors() {
+    if (!form) return;
+    clearFieldErrors(form);
+  }
+
   function validateForm() {
-    Object.keys(FIELD_ERRORS).forEach(function (id) { setError(id, ''); });
-    setError('fAgree', '');
+    clearAllErrors();
     var first = null;
-    var name = val('fName'), phone = val('fPhone'), addr = val('fAddr');
-    var budget = val('fBudget'), schedule = val('fSchedule');
-    if (!name) { setError('fName', '이름을 입력해 주세요.'); first = first || 'fName'; }
-    if (!phone) { setError('fPhone', '연락처를 입력해 주세요.'); first = first || 'fPhone'; }
+    function fail(errId, msg, targets) {
+      setError(errId, msg, targets);
+      if (!first && targets && targets[0]) first = targets[0];
+    }
+
+    var name = val('fName'), phone = val('fPhone'), addr = val('fAddr'), area = val('fArea');
+    var schedule = val('fSchedule'), moveIn = val('fMoveIn');
+    var status = checkedValue('siteStatus');
+    var budget = val('fBudget');
+    var flex = checkedValue('budgetFlex');
+    var priorities = checkedValues('priorities');
+
+    if (!name) fail('errName', '성함을 입력해 주세요.', [$('#fName')]);
+    if (!phone) fail('errPhone', '연락처를 입력해 주세요.', [$('#fPhone')]);
     else {
       var digits = phone.replace(/[^0-9]/g, '');
       if (digits.length < 9 || digits.length > 12) {
-        setError('fPhone', '연락처를 확인해 주세요. 예: 010-1234-5678');
-        first = first || 'fPhone';
+        fail('errPhone', '연락처를 확인해 주세요. 예: 010-1234-5678', [$('#fPhone')]);
       }
     }
-    if (!addr) { setError('fAddr', '현장 주소 또는 아파트명을 입력해 주세요.'); first = first || 'fAddr'; }
+    if (!addr) fail('errAddr', '시공 지역 및 아파트명을 입력해 주세요.', [$('#fAddr')]);
+    if (!area) fail('errArea', '공급면적(평형)을 입력해 주세요. 예: 32평', [$('#fArea')]);
+    if (!schedule) fail('errSchedule', '공사 희망 시기를 입력해 주세요. 예: 2027년 3월 초', [$('#fSchedule')]);
+    if (!moveIn) fail('errMoveIn', '입주 예정일을 입력해 주세요. 예: 2027년 4월 말 / 미정', [$('#fMoveIn')]);
+    if (!status) fail('errStatus', '현재 현장 상태를 선택해 주세요.', [$('#fStatus1')]);
     if (!budget) {
-      setError('fBudget', '예산을 입력해 주세요. 기준이 될 금액을 꼭 적어 주세요.');
-      first = first || 'fBudget';
-    } else if (/모름|모르|미정|미상|추후|나중|unknown/i.test(budget)) {
-      setError('fBudget', '예산은 미정·모름 없이 기준이 될 금액을 입력해 주세요. 예: 3,500만 원');
-      first = first || 'fBudget';
+      fail('errBudget', '희망 공사 예산을 입력해 주세요. 기준이 될 금액을 꼭 적어 주세요.', [$('#fBudget')]);
+    } else if (!/[0-9]/.test(budget)) {
+      fail('errBudget', '예산은 미정·모름 없이 숫자로 입력해 주세요. 예: 4,000만 원', [$('#fBudget')]);
     }
-    if (!schedule) {
-      setError('fSchedule', '공사 희망 시기를 입력해 주세요. 예: 2027년 3월');
-      first = first || 'fSchedule';
-    }
-    if (!$('#fAgree').checked) { setError('fAgree', '개인정보 수집·이용에 동의해 주세요.'); first = first || 'fAgree'; }
+    if (!flex) fail('errFlex', '예산 조정 가능 여부를 선택해 주세요.', [$('#fFlex1')]);
+    if (!priorities.length) fail('errPriorities', '가장 중요하게 생각하는 부분을 1개 이상 선택해 주세요.', [$('#fPri1')]);
+    if (!$('#fAgree').checked) fail('errAgree', '개인정보 수집·이용에 동의해 주세요.', [$('#fAgree')]);
     return first;
   }
 
   function buildBody(it) {
+    var priorities = (it.priorities && it.priorities.length) ? it.priorities.join(', ') : '-';
     var lines = [
       '원퍼센트 상담 신청서',
       '',
-      '이름: ' + it.name,
+      '[1. 기본 정보]',
+      '성함: ' + it.name,
       '연락처: ' + it.phone,
-      '현장 주소 / 아파트명: ' + it.address,
-      '평형 / 공간 유형: ' + (it.spaceType || '-'),
-      '예산: ' + (it.budget || '-'),
-      '공사 희망 시기: ' + (it.schedule || '-'),
-      '이사·공사 목적: ' + (it.purpose || '-'),
-      '공사 범위: ' + (it.scope || '-'),
-      '선호 스타일: ' + (it.style || '-'),
-      '거주 예정 인원 / 생활 방식: ' + (it.living || '-'),
-      '요청 사항: ' + (it.message || '-'),
+      '시공 지역 및 아파트명: ' + it.address,
+      '공급면적(평형): ' + it.area,
       '',
+      '[2. 공사 일정 및 현장 정보]',
+      '공사 희망 시기: ' + it.schedule,
+      '입주 예정일: ' + it.moveIn,
+      '현재 현장 상태: ' + it.siteStatus,
+      '',
+      '[3. 공사 예산]',
+      '희망 공사 예산: ' + it.budget,
+      '예산 조정 가능 여부: ' + it.budgetFlex,
+      '',
+      '[4. 프로젝트 요청사항]',
+      '인테리어에서 가장 중요하게 생각하는 부분: ' + priorities,
+      '희망 공사 내용 및 요청사항: ' + (it.message || '-'),
+      '원퍼센트를 어디서 알고 오셨나요: ' + (it.heardFrom || '-'),
+      '',
+      '개인정보 수집·이용 동의: 동의',
       '접수 일시: ' + fmtDateTime(new Date(it.createdAt))
     ];
     return lines.join('\r\n');
@@ -1877,19 +1962,20 @@ select.control option { color: var(--ink); }
     var list = $('#resultList');
     list.innerHTML = '';
     var rows = [
-      ['이름', it.name],
+      ['성함', it.name],
       ['연락처', it.phone],
-      ['현장 주소', it.address]
+      ['시공 지역 및 아파트명', it.address],
+      ['공급면적(평형)', it.area],
+      ['공사 희망 시기', it.schedule],
+      ['입주 예정일', it.moveIn],
+      ['현재 현장 상태', it.siteStatus || '-'],
+      ['희망 공사 예산', it.budget],
+      ['예산 조정 가능 여부', it.budgetFlex || '-'],
+      ['중요하게 생각하는 부분', (it.priorities && it.priorities.length) ? it.priorities.join(', ') : '-'],
+      ['희망 공사 내용 및 요청사항', it.message || '없음'],
+      ['알게 된 경로', it.heardFrom || '-'],
+      ['접수 일시', fmtDateTime(new Date(it.createdAt))]
     ];
-    if (it.spaceType) rows.push(['평형 / 유형', it.spaceType]);
-    rows.push(['예산', it.budget || '-']);
-    rows.push(['공사 희망 시기', it.schedule || '-']);
-    if (it.purpose) rows.push(['공사 목적', it.purpose]);
-    if (it.scope) rows.push(['공사 범위', it.scope]);
-    if (it.style) rows.push(['선호 스타일', it.style]);
-    if (it.living) rows.push(['거주 인원 / 생활', it.living]);
-    rows.push(['요청 사항', it.message || '없음']);
-    rows.push(['접수 일시', fmtDateTime(new Date(it.createdAt))]);
     rows.forEach(function (r) {
       var div = document.createElement('div');
       var dt = document.createElement('dt');
@@ -1916,8 +2002,7 @@ select.control option { color: var(--ink); }
       e.preventDefault();
       var first = validateForm();
       if (first) {
-        var f = $('#' + first);
-        if (f) f.focus();
+        try { first.focus(); } catch (err) {}
         return;
       }
       var now = new Date();
@@ -1927,14 +2012,15 @@ select.control option { color: var(--ink); }
         name: val('fName'),
         phone: val('fPhone'),
         address: val('fAddr'),
-        spaceType: val('fSpace'),
-        budget: val('fBudget'),
+        area: val('fArea'),
         schedule: val('fSchedule'),
-        purpose: val('fPurpose'),
-        scope: val('fScope'),
-        style: val('fStyle'),
-        living: val('fLiving'),
+        moveIn: val('fMoveIn'),
+        siteStatus: checkedValue('siteStatus'),
+        budget: val('fBudget'),
+        budgetFlex: checkedValue('budgetFlex'),
+        priorities: checkedValues('priorities'),
         message: val('fMessage'),
+        heardFrom: checkedValue('heardFrom'),
         agree: true,
         source: 'web'
       };
@@ -1942,26 +2028,17 @@ select.control option { color: var(--ink); }
       showResult(item);
     });
 
-    Object.keys(FIELD_ERRORS).forEach(function (id) {
-      var el = $('#' + id);
-      if (el) el.addEventListener('input', function () { setError(id, ''); });
+    ['input', 'change'].forEach(function (evtName) {
+      form.addEventListener(evtName, function (e) {
+        var t = e.target;
+        var group = t && t.closest ? t.closest('[data-f]') : null;
+        clearFieldErrors(group);
+      });
     });
-    $('#fAgree').addEventListener('change', function () {
-      if (this.checked) setError('fAgree', '');
-    });
-
-    var selectEls = $$('select.control');
-    function syncSelectColor() {
-      selectEls.forEach(function (sel) { sel.classList.toggle('is-empty', !sel.value); });
-    }
-    selectEls.forEach(function (sel) { sel.addEventListener('change', syncSelectColor); });
-    syncSelectColor();
 
     $('#newInquiry').addEventListener('click', function () {
       form.reset();
-      Object.keys(FIELD_ERRORS).forEach(function (id) { setError(id, ''); });
-      setError('fAgree', '');
-      syncSelectColor();
+      clearAllErrors();
       result.hidden = true;
       form.hidden = false;
       try { form.scrollIntoView({ behavior: 'smooth', block: 'start' }); }

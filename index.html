@@ -564,6 +564,56 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .process-cta .btn-pill { justify-self: stretch; }
 }
 
+/* 프로세스 · 원퍼센트의 프로젝트 관리 원칙 */
+.principles { margin-top: clamp(56px, 7vw, 104px); }
+.principles-head { display: grid; gap: clamp(10px, 1.6vw, 22px); padding-bottom: clamp(24px, 3.4vw, 44px); }
+.principles-title { font-size: clamp(28px, 4.1vw, 52px); font-weight: 700; line-height: 1.22; letter-spacing: -0.04em; color: var(--ink); }
+.principles-sub { font-size: clamp(15px, 1.45vw, 20px); line-height: 1.6; color: var(--muted); }
+.principles-grid { display: grid; grid-template-columns: 1fr; border-top: 1px solid #1A1A1A; border-bottom: 1px solid var(--line); }
+.principle { padding: 28px 0 30px; }
+.principle + .principle { border-top: 1px solid var(--line); }
+@media (min-width: 760px) {
+  .principles-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(20px, 2.4vw, 30px); }
+  .principle { padding: clamp(28px, 3vw, 44px) 0 clamp(32px, 3.6vw, 50px); }
+  .principle + .principle { border-top: 0; }
+}
+.principle-num { font-size: clamp(13px, 1.15vw, 15.5px); font-weight: 500; letter-spacing: 0; color: var(--faint); font-variant-numeric: tabular-nums; }
+.principle-title { margin-top: clamp(10px, 1.3vw, 18px); font-size: clamp(22px, 2.5vw, 34px); font-weight: 700; line-height: 1.3; letter-spacing: -0.035em; color: var(--ink); }
+.principle-en { margin-top: clamp(10px, 1.4vw, 20px); font-size: clamp(14px, 1.5vw, 19px); font-weight: 400; letter-spacing: .005em; line-height: 1.4; color: #757575; text-transform: uppercase; }
+.principle-desc { margin-top: 6px; font-size: clamp(15px, 1.4vw, 18px); line-height: 1.55; color: var(--muted); }
+
+/* 프로세스 · 인테리어를 준비하고 계신가요? (네이버 블로그 칼럼) */
+.journal { margin-top: clamp(56px, 7vw, 104px); padding-bottom: clamp(24px, 4vw, 56px); }
+.journal-head { display: grid; gap: 10px; padding-bottom: clamp(20px, 2.6vw, 32px); }
+.journal-eyebrow { font-size: clamp(12px, 1.05vw, 13.5px); font-weight: 600; letter-spacing: .08em; color: var(--faint); }
+.journal-title { font-size: clamp(24px, 2.8vw, 36px); font-weight: 700; line-height: 1.25; letter-spacing: -0.035em; color: var(--ink); }
+.journal-sub { font-size: clamp(14.5px, 1.35vw, 17px); line-height: 1.6; color: var(--muted); }
+.journal-list { border-top: 1px solid #1A1A1A; }
+.journal-item {
+  display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; column-gap: 12px; align-items: center;
+  padding: 18px 0; border-bottom: 1px solid var(--line);
+  text-decoration: none; color: inherit; -webkit-tap-highlight-color: transparent;
+}
+.journal-num { font-size: 13px; font-weight: 600; letter-spacing: .02em; color: var(--faint); font-variant-numeric: tabular-nums; }
+.journal-body { display: grid; gap: 3px; min-width: 0; }
+.journal-name { display: block; font-size: clamp(15.5px, 1.5vw, 19px); font-weight: 700; line-height: 1.4; letter-spacing: -0.025em; color: var(--ink); }
+.journal-desc { display: block; font-size: clamp(13.5px, 1.2vw, 15.5px); line-height: 1.55; color: var(--muted); }
+.journal-arr { font-size: 18px; line-height: 1; color: var(--ink); transition: transform .18s ease; }
+@media (hover: hover) {
+  .journal-item:hover .journal-name { text-decoration: underline; text-underline-offset: 4px; }
+  .journal-item:hover .journal-arr { transform: translateX(4px); }
+}
+.journal-more { margin-top: 16px; display: flex; justify-content: flex-end; }
+.journal-more a {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
+  font-size: clamp(14px, 1.25vw, 15.5px); font-weight: 600; letter-spacing: -0.01em;
+  color: var(--ink); text-decoration: none;
+}
+.journal-more a span { transition: transform .18s ease; }
+@media (hover: hover) {
+  .journal-more a:hover span { transform: translateX(4px); }
+}
+
 /* ── 상담 신청서 ─────────────────────────────────── */
 .contact-inner { max-width: 760px; }
 .contact-wrap { padding-bottom: clamp(20px, 3vw, 36px); }
@@ -990,6 +1040,88 @@ select.control option { color: var(--ink); }
         <p>사전 상담 신청서를 작성해 주시면 고객님의 프로젝트를 충분히 검토한 후 개별 연락드리겠습니다.</p>
         <a class="btn btn-dark btn-pill" href="#contact">상담 신청하기 <span class="arr" aria-hidden="true">→</span></a>
       </div>
+
+      <!-- 원퍼센트의 프로젝트 관리 원칙 (3원칙) -->
+      <section class="principles" aria-labelledby="principlesTitle">
+        <header class="principles-head">
+          <h2 class="principles-title" id="principlesTitle">원퍼센트의 프로젝트 관리 원칙</h2>
+          <p class="principles-sub">좋은 결과는 체계적인 과정에서 만들어집니다. 고객이 안심하고 프로젝트를 맡길 수 있도록 세 가지 원칙을 지킵니다.</p>
+        </header>
+        <ol class="principles-grid">
+          <li class="principle">
+            <p class="principle-num">01</p>
+            <h3 class="principle-title">투명한 소통</h3>
+            <p class="principle-en">TRANSPARENCY</p>
+            <p class="principle-desc">공사 범위와 비용, 진행 상황을 명확하게 공유합니다. 변경 사항이 발생할 경우 고객과 충분히 협의한 후 진행합니다.</p>
+          </li>
+          <li class="principle">
+            <p class="principle-num">02</p>
+            <h3 class="principle-title">체계적인 현장 관리</h3>
+            <p class="principle-en">QUALITY CONTROL</p>
+            <p class="principle-desc">공정별 일정과 시공 품질을 체계적으로 관리하며, 설계 의도가 실제 공간에 정확하게 구현될 수 있도록 점검합니다.</p>
+          </li>
+          <li class="principle">
+            <p class="principle-num">03</p>
+            <h3 class="principle-title">책임 있는 마무리</h3>
+            <p class="principle-en">RESPONSIBILITY</p>
+            <p class="principle-desc">공사의 완료가 프로젝트의 끝이라고 생각하지 않습니다. 최종 검수부터 입주 후 사후관리까지 책임감 있게 대응합니다.</p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- 인테리어를 준비하고 계신가요? — 네이버 블로그 칼럼 -->
+      <section class="journal" aria-labelledby="journalTitle">
+        <header class="journal-head">
+          <p class="journal-eyebrow">JOURNAL · NAVER BLOG</p>
+          <h2 class="journal-title" id="journalTitle">인테리어를 준비하고 계신가요?</h2>
+          <p class="journal-sub">상담 전 미리 읽어 두면 좋은 원퍼센트의 실전 기준과 현장 이야기를 정리했습니다.</p>
+        </header>
+        <ol class="journal-list">
+          <li>
+            <a class="journal-item" href="https://blog.naver.com/thewonpercent/224438091468" target="_blank" rel="noopener noreferrer">
+              <span class="journal-num">01</span>
+              <span class="journal-body">
+                <span class="journal-name">1%의 기준으로 진행하는 인테리어 상담은 뭐가 다른가</span>
+                <span class="journal-desc">상담부터 도면·견적 대신 생활 방식부터 묻는 이유</span>
+              </span>
+              <span class="journal-arr" aria-hidden="true">→</span>
+            </a>
+          </li>
+          <li>
+            <a class="journal-item" href="https://blog.naver.com/thewonpercent/224372157374" target="_blank" rel="noopener noreferrer">
+              <span class="journal-num">02</span>
+              <span class="journal-body">
+                <span class="journal-name">비싼 자재보다 중요한 것: 똑똑한 예산 배분 노하우</span>
+                <span class="journal-desc">아끼면 안 되는 기초 공사와 덜어내도 되는 마감 기준</span>
+              </span>
+              <span class="journal-arr" aria-hidden="true">→</span>
+            </a>
+          </li>
+          <li>
+            <a class="journal-item" href="https://blog.naver.com/thewonpercent/224446048341" target="_blank" rel="noopener noreferrer">
+              <span class="journal-num">03</span>
+              <span class="journal-body">
+                <span class="journal-name">구축 아파트, 예쁘게만 고치면 안 되는 이유</span>
+                <span class="journal-desc">누수·방수·창호·결로 등 공사 전 먼저 볼 것</span>
+              </span>
+              <span class="journal-arr" aria-hidden="true">→</span>
+            </a>
+          </li>
+          <li>
+            <a class="journal-item" href="https://blog.naver.com/thewonpercent/224461541211" target="_blank" rel="noopener noreferrer">
+              <span class="journal-num">04</span>
+              <span class="journal-body">
+                <span class="journal-name">같은 욕실, 다른 분위기｜대형 타일이 만드는 공간의 차이</span>
+                <span class="journal-desc">300각 vs 600각·1200×600 타일이 바꾸는 공간감</span>
+              </span>
+              <span class="journal-arr" aria-hidden="true">→</span>
+            </a>
+          </li>
+        </ol>
+        <div class="journal-more">
+          <a href="https://blog.naver.com/thewonpercent" target="_blank" rel="noopener noreferrer">블로그 전체 글 보기 <span aria-hidden="true">→</span></a>
+        </div>
+      </section>
     </div>
   </section>
 
